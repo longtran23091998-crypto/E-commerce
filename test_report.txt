@@ -1,0 +1,39 @@
+=== TECHMART E-COMMERCE ENGINE TEST REPORT ===
+Date: 2026-07-17
+Role: Core Developer
+
+[TEST SCENARIO]: Verify Autonomous Calculation on Order State Changes
+
+1. Initializing Order #TM123 with 10% Discount...
+   Action: const myOrder = new Order("#TM123", 0.1);
+   Current Status: Empty Basket.
+   - Subtotal: 0đ
+   - Tax (VAT 10%): 0đ
+   - Final Total: 0đ
+   Result: PASSED (System handled empty state without NaN errors)
+
+2. Adding items to Cart...
+   Action: myOrder.addItem("Chuột không dây", 200000, 2); // 400,000đ
+   Action: myOrder.addItem("Bàn phím cơ", 800000, 1);     // 800,000đ
+   
+   [AUDIT - AFTER ADDING 2 ITEMS]
+   - Subtotal: 1,200,000đ
+   - Discount (10%): 120,000đ
+   - Taxable Base: 1,080,000đ
+   - Tax (VAT 10%): 108,000đ
+   - Final Total: 1,188,000đ
+   Result: PASSED (Calculation matches formula perfectly)
+
+3. Adding a new item to trigger recalculation...
+   Action: myOrder.addItem("Tai nghe gaming", 500000, 1); // + 500,000đ
+   
+   [AUDIT - AFTER ADDING THIRD ITEM]
+   - Subtotal: 1,700,000đ
+   - Discount (10%): 170,000đ
+   - Taxable Base: 1,530,000đ
+   - Tax (VAT 10%): 153,000đ
+   - Final Total: 1,683,000đ
+   Result: PASSED (System dynamically updated totals on state change)
+
+=== AUDIT RESULT: SUCCESS ===
+All calculations are safely encapsulated and fully correct.
